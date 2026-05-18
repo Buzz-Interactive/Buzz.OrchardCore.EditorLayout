@@ -1,0 +1,24 @@
+@model EditorLayoutButtonViewModel
+
+<div class="mb-3" data-editor-layout-button>
+    <a asp-area="Buzz.OrchardCore.EditorLayout"
+       asp-controller="Admin"
+       asp-action="Edit"
+       asp-route-contentType="@Model.ContentType"
+       class="btn btn-info">
+        @T["Editor Layout"]
+    </a>
+</div>
+<script at="Foot">
+    document.addEventListener('DOMContentLoaded', function () {
+        // The upstream ContentTypes Edit view renders the driver shape above the hardcoded
+        // Fields/Parts sections, so we relocate the button to sit just above Save/Delete.
+        var wrapper = document.querySelector('[data-editor-layout-button]');
+        if (!wrapper) return;
+        var saveButton = document.querySelector('form button[name="submit.Save"]');
+        if (!saveButton) return;
+        var saveRow = saveButton.closest('.mb-3');
+        if (!saveRow || !saveRow.parentNode) return;
+        saveRow.parentNode.insertBefore(wrapper, saveRow);
+    });
+</script>

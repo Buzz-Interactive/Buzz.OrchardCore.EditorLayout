@@ -1,0 +1,16 @@
+<Project>
+
+    <PropertyGroup>
+        <!-- The OrchardCore version this module targets. -->
+        <OrchardCoreVersion>2.2.1</OrchardCoreVersion>
+        <AspNetCoreTargetFramework>net8.0</AspNetCoreTargetFramework>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+        <WarningsNotAsErrors>612,618</WarningsNotAsErrors>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <NoWarn>$(NoWarn);CS1591</NoWarn>
+    </PropertyGroup>
+
+</Project>

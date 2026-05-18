@@ -1,0 +1,247 @@
+/* Drop zones — hidden by default, shown when dragging */
+.editor-layout-drop-zone {
+    transition: all 0.2s;
+}
+
+.editor-layout-drop-zone:not(:empty) {
+    min-height: 0;
+}
+
+/* When empty and not dragging, collapse completely */
+.editor-layout-drop-zone:empty {
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    border: none;
+}
+
+/* When dragging is active, show all drop zones (except the source list) */
+.is-dragging .editor-layout-drop-zone:not(.editor-layout-drop-zone--source) {
+    min-height: 40px;
+    padding: 4px;
+    margin-bottom: 0.5rem;
+    border: 2px dashed #ced4da;
+    border-radius: 4px;
+    background: #f8f9fa;
+}
+
+.is-dragging .editor-layout-drop-zone:not(.editor-layout-drop-zone--source):empty::after {
+    content: "Drop items here";
+    display: block;
+    text-align: center;
+    color: #adb5bd;
+    padding: 6px;
+    font-style: italic;
+    font-size: 0.825rem;
+}
+
+.is-dragging .editor-layout-drop-zone:not(.editor-layout-drop-zone--source).sortable-drag-over {
+    border-color: #0d6efd;
+    background-color: rgba(13, 110, 253, 0.08);
+}
+
+
+/* Draggable items */
+.editor-layout-item {
+    display: flex;
+    align-items: center;
+    padding: 6px 10px;
+    margin: 4px 0;
+    background: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    cursor: grab;
+    font-size: 0.875rem;
+    transition: box-shadow 0.15s;
+}
+
+.editor-layout-item:hover {
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.editor-layout-item.sortable-ghost {
+    opacity: 0.4;
+    background: #e9ecef;
+}
+
+.editor-layout-item.sortable-chosen {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.editor-layout-item .item-title {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Available items group chevron */
+.editor-layout-group-chevron {
+    width: 0.875rem;
+    text-align: center;
+}
+
+/* Selected items in available list */
+.editor-layout-item-selected {
+    border-color: #0d6efd;
+    background: rgba(13, 110, 253, 0.08);
+    box-shadow: 0 0 0 1px #0d6efd;
+}
+
+/* Search clear button */
+.editor-layout-search-clear {
+    position: absolute;
+    right: 2px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6c757d;
+    padding: 0 4px;
+    line-height: 1;
+}
+
+.editor-layout-search-clear:hover {
+    color: #212529;
+}
+
+/* Add Item dropdown — matches BagPart styling */
+.btn-bag-add .dropdown-menu {
+    max-height: 200px;
+    overflow: hidden auto;
+    scrollbar-width: thin;
+    scrollbar-color: #495057 #EAEAEA;
+}
+
+.btn-bag-add ::-webkit-scrollbar {
+    width: 4px;
+    background-color: #EAEAEA;
+}
+
+.btn-bag-add ::-webkit-scrollbar-thumb {
+    background-color: #495057;
+}
+
+/* Tab links — no underline on hover */
+.nav-tabs .nav-link {
+    text-decoration: none;
+}
+
+/* Tab drag handle — inherits nav-link text color */
+.tab-drag-handle {
+    cursor: grab;
+    font-size: 0.75rem;
+    line-height: 1;
+    color: inherit;
+    opacity: 0.5;
+    transition: opacity 0.15s;
+}
+
+.nav-item:hover .tab-drag-handle {
+    opacity: 0.8;
+}
+
+/* Tab nav — ensure dropdowns render above pane content */
+.editor-layout-container .nav-tabs {
+    position: relative;
+    z-index: 2;
+}
+
+/* Tab dropdown toggle — inherits nav-link text color */
+.tab-dropdown-toggle {
+    color: inherit !important;
+    background: none;
+    border: none;
+    line-height: 1;
+    font-size: 0.8rem;
+    opacity: 0.6;
+    transition: opacity 0.15s;
+}
+
+.tab-dropdown-toggle:hover,
+.tab-dropdown-toggle:focus,
+.tab-dropdown-toggle[aria-expanded="true"] {
+    opacity: 1;
+    color: inherit !important;
+}
+
+/* Add tab button styled as a tab */
+.editor-layout-add-tab.nav-link {
+    color: #adb5bd !important;
+    border: 1px dashed #dee2e6 !important;
+    border-bottom-color: transparent !important;
+    background: transparent !important;
+    padding: 0.5rem 0.75rem;
+}
+
+.editor-layout-add-tab.nav-link:hover {
+    color: #0d6efd !important;
+    border-color: #0d6efd !important;
+    border-bottom-color: transparent !important;
+}
+
+/* Card styling — matches OrchardCore Flows widget-editor pattern */
+.editor-layout-cards-container .widget-editor {
+    margin-bottom: 12px;
+}
+
+.editor-layout-cards-container .widget-editor .card-body,
+.editor-layout-cards-container .widget-editor .card-footer {
+    display: block;
+}
+
+.editor-layout-cards-container .widget-editor.collapsed .card-body,
+.editor-layout-cards-container .widget-editor.collapsed .card-footer {
+    display: none;
+}
+
+.editor-layout-cards-container .widget-editor.collapsed > .widget-editor-header .widget-editor-btn-collapse {
+    display: none;
+}
+
+.editor-layout-cards-container .widget-editor:not(.collapsed) > .widget-editor-header .widget-editor-btn-expand {
+    display: none;
+}
+
+.editor-layout-cards-container .widget-editor .widget-editor-handle {
+    display: inline-block;
+    margin-right: 0.5rem;
+    cursor: move;
+}
+
+.editor-layout-cards-container .widget-editor-btn-collapse,
+.editor-layout-cards-container .collapsed .widget-editor-btn-expand {
+    display: inline-block;
+}
+
+
+/* Hidden item styling */
+.editor-layout-item-hidden {
+    opacity: 0.5;
+    background: #f8f9fa;
+    border-style: dashed;
+}
+
+.editor-layout-item-hidden .item-title {
+    text-decoration: line-through;
+}
+
+/* Visibility toggle button */
+.editor-layout-visibility-toggle {
+    color: inherit;
+    font-size: 0.8rem;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.editor-layout-item-hidden .editor-layout-visibility-toggle {
+    color: inherit;
+}
+
+/* Card name editable */
+.card-name-editable {
+    cursor: pointer;
+    border-bottom: 1px dashed transparent;
+}
+
+.card-name-editable:hover {
+    border-bottom-color: #6c757d;
+}
