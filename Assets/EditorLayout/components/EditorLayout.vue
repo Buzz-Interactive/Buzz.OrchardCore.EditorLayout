@@ -59,7 +59,7 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import { showConfirm, applyDefaultLayout, ensureContentTab, syncHiddenInput, showPlacementPreview } from '../store';
 import TabNav from './TabNav.vue';
 import TabPane from './TabPane.vue';
@@ -68,7 +68,7 @@ import PromptModal from './PromptModal.vue';
 import ConfirmModal from './ConfirmModal.vue';
 import PlacementPreviewModal from './PlacementPreviewModal.vue';
 
-export default Vue.extend({
+export default defineComponent({
   name: 'EditorLayout',
   components: { TabNav, TabPane, AvailableItems, PromptModal, ConfirmModal, PlacementPreviewModal },
   props: {

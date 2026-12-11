@@ -19,9 +19,9 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 
-export default Vue.extend({
+export default defineComponent({
   name: 'ConfirmModal',
   props: {
     store: { type: Object, required: true },

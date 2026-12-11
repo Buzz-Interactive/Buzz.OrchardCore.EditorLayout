@@ -11,7 +11,7 @@ using Microsoft.AspNetCore.Mvc.Localization;
 using OrchardCore.Admin;
 using OrchardCore.ContentManagement.Metadata;
 using OrchardCore.DisplayManagement.Notify;
-using ContentTypesPermissions = OrchardCore.ContentTypes.Permissions;
+using OrchardCore.Contents;
 
 namespace Buzz.OrchardCore.EditorLayout.Controllers;
 

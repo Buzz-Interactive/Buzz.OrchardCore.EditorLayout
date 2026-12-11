@@ -15,8 +15,8 @@ By default, OrchardCore renders all parts and fields on a content type's editor 
 
 ## Requirements
 
-- [.NET 8.0 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
-- OrchardCore 2.x
+- [.NET 10.0 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
+- OrchardCore 3.x (use the 1.x release for OrchardCore 2.x)
 
 ## Installation
 
@@ -74,7 +74,7 @@ dotnet build
 
 ### Build the frontend assets
 
-The Editor Layout UI is built with Vue 2, TypeScript, and Vite. Source files live in
+The Editor Layout UI is built with Vue 3, TypeScript, and Vite. Source files live in
 `Assets/EditorLayout/`.
 
 ```bash

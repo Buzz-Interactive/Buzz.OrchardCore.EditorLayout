@@ -47,18 +47,19 @@
             :clone="handleClone"
             class="editor-layout-drop-zone editor-layout-drop-zone--source"
             :animation="150"
+            :item-key="itemKey"
             @start="(evt) => onDragStart(evt, 'Part')"
             @end="onDragEnd"
           >
-            <layout-item
-              v-for="(item, index) in filteredParts"
-              :key="item.differentiator + '-' + store.layoutVersion"
-              :item="item"
-              :selected="isSelected(item.differentiator)"
-              :show-item-type-badge="false"
-              :placement-title="placedMap[item.differentiator] ? placementTooltip(item) : ''"
-              @click.native="onItemClick(item, index, 'Part', $event)"
-            />
+            <template #item="{ element: item, index }">
+              <layout-item
+                :item="item"
+                :selected="isSelected(item.differentiator)"
+                :show-item-type-badge="false"
+                :placement-title="placedMap[item.differentiator] ? placementTooltip(item) : ''"
+                @click="onItemClick(item, index, 'Part', $event)"
+              />
+            </template>
           </draggable>
         </div>
       </div>
@@ -81,18 +82,19 @@
             :clone="handleClone"
             class="editor-layout-drop-zone editor-layout-drop-zone--source"
             :animation="150"
+            :item-key="itemKey"
             @start="(evt) => onDragStart(evt, 'Field')"
             @end="onDragEnd"
           >
-            <layout-item
-              v-for="(item, index) in filteredFields"
-              :key="item.differentiator + '-' + store.layoutVersion"
-              :item="item"
-              :selected="isSelected(item.differentiator)"
-              :show-item-type-badge="false"
-              :placement-title="placedMap[item.differentiator] ? placementTooltip(item) : ''"
-              @click.native="onItemClick(item, index, 'Field', $event)"
-            />
+            <template #item="{ element: item, index }">
+              <layout-item
+                :item="item"
+                :selected="isSelected(item.differentiator)"
+                :show-item-type-badge="false"
+                :placement-title="placedMap[item.differentiator] ? placementTooltip(item) : ''"
+                @click="onItemClick(item, index, 'Field', $event)"
+              />
+            </template>
           </draggable>
         </div>
       </div>
@@ -105,7 +107,7 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import draggable from 'vuedraggable';
 import { getPlacedKeys, getItemPlacement, findLayoutItem, cloneItem, removeItemFromLayout, processPendingDrop, syncHiddenInput } from '../store';
 import LayoutItem from './LayoutItem.vue';
@@ -114,7 +116,7 @@ function sortAlpha(items: any[]): any[] {
   return [...items].sort((a, b) => a.displayName.localeCompare(b.displayName));
 }
 
-export default Vue.extend({
+export default defineComponent({
   name: 'AvailableItems',
   components: { draggable, LayoutItem },
   props: {
@@ -152,6 +154,9 @@ export default Vue.extend({
     },
   },
   methods: {
+    itemKey(item: any): string {
+      return item.differentiator + '-' + this.store.layoutVersion;
+    },
     applySearch(items: any[]): any[] {
       const query = this.search.trim().toLowerCase();
       if (!query) return items;

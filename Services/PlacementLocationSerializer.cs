@@ -84,23 +84,15 @@ internal static class PlacementLocationSerializer
             return Empty(isHidden: false);
         }
 
-        var (tabName, tabPos) = SplitOnce(placement.GetTab(), ';');
-        var (cardName, cardPos) = SplitOnce(placement.GetCard(), ';');
-
-        // Column form is "{name}_{size};{position}". Split position off first so
-        // the size doesn't capture trailing positional metadata.
-        var (colNameAndSize, colPos) = SplitOnce(placement.GetColumn(), ';');
-        var (colName, colSize) = SplitOnce(colNameAndSize, '_');
-
         return new ParsedLocation(
-            TabName: tabName,
-            TabPosition: tabPos,
-            CardName: cardName,
-            CardPosition: cardPos,
-            ColumnName: colName,
-            ColumnSize: colSize,
-            ColumnPosition: colPos,
-            Position: placement.GetPosition() ?? string.Empty,
+            TabName: placement.Tab.Name ?? string.Empty,
+            TabPosition: placement.Tab.Position ?? string.Empty,
+            CardName: placement.Card.Name ?? string.Empty,
+            CardPosition: placement.Card.Position ?? string.Empty,
+            ColumnName: placement.Column.Name ?? string.Empty,
+            ColumnSize: placement.Column.Width ?? string.Empty,
+            ColumnPosition: placement.Column.Position ?? string.Empty,
+            Position: placement.Position ?? string.Empty,
             IsHidden: false);
     }
 
@@ -113,14 +105,4 @@ internal static class PlacementLocationSerializer
 
     private static ParsedLocation Empty(bool isHidden)
         => new("", "", "", "", "", "", "", "", isHidden);
-
-    private static (string Head, string Tail) SplitOnce(string value, char delimiter)
-    {
-        if (string.IsNullOrEmpty(value))
-        {
-            return (string.Empty, string.Empty);
-        }
-        var idx = value.IndexOf(delimiter);
-        return idx >= 0 ? (value[..idx], value[(idx + 1)..]) : (value, string.Empty);
-    }
 }

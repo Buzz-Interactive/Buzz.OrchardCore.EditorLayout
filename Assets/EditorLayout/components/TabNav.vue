@@ -6,8 +6,10 @@
     handle=".tab-drag-handle"
     :animation="150"
     @end="onTabsReorder"
+    item-key="name"
   >
-    <li v-for="(tab, tabIdx) in tabs" :key="tab.name" class="nav-item pe-md-2 d-flex">
+    <template #item="{ element: tab, index: tabIdx }">
+    <li class="nav-item pe-md-2 d-flex">
       <a
         class="nav-item nav-link d-flex align-items-center"
         :class="{ active: tabIdx === activeTabIndex }"
@@ -25,20 +27,23 @@
         </div>
       </a>
     </li>
-    <li slot="footer" class="nav-item">
-      <a class="nav-link editor-layout-add-tab" href="#" title="Add Tab" @click.prevent="handleAddTab">
-        <i class="fa-solid fa-plus me-1"></i>Add Tab
-      </a>
-    </li>
+    </template>
+    <template #footer>
+      <li class="nav-item">
+        <a class="nav-link editor-layout-add-tab" href="#" title="Add Tab" @click.prevent="handleAddTab">
+          <i class="fa-solid fa-plus me-1"></i>Add Tab
+        </a>
+      </li>
+    </template>
   </draggable>
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import draggable from 'vuedraggable';
 import { showPrompt, showConfirm, tabHasItems, syncHiddenInput } from '../store';
 
-export default Vue.extend({
+export default defineComponent({
   name: 'TabNav',
   components: { draggable },
   props: {

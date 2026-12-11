@@ -23,9 +23,9 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 
-export default Vue.extend({
+export default defineComponent({
   name: 'LayoutItem',
   props: {
     item: { type: Object, required: true },
@@ -43,7 +43,7 @@ export default Vue.extend({
   },
   methods: {
     toggleVisibility() {
-      this.$set(this.item, 'isHidden', !this.item.isHidden);
+      this.item.isHidden = !this.item.isHidden;
       this.$emit('toggle-visibility');
     },
   },

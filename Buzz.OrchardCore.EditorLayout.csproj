@@ -9,7 +9,7 @@
   <!-- NuGet package metadata -->
   <PropertyGroup>
     <PackageId>Buzz.OrchardCore.EditorLayout</PackageId>
-    <Version>1.0.0</Version>
+    <Version>2.0.0</Version>
     <Authors>Buzz Interactive</Authors>
     <Company>Buzz Interactive</Company>
     <Description>A visual drag-and-drop editor for arranging OrchardCore content type editor fields into tabs, cards, and columns.</Description>

@@ -1,4 +1,4 @@
-import Vue from 'vue';
+import { createApp } from 'vue';
 import { createStore, syncHiddenInput } from './store';
 import EditorLayout from './components/EditorLayout.vue';
 
@@ -30,12 +30,7 @@ if (el) {
     window.__editorPreviewPlacementUrl || '',
   );
 
-  new Vue({
-    el,
-    render(h) {
-      return h(EditorLayout, { props: { store } });
-    },
-  });
+  createApp(EditorLayout, { store }).mount(el);
 
   // Sync hidden inputs on form submit to ensure the latest state is saved.
   if (form) {

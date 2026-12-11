@@ -183,6 +183,12 @@ public sealed class EditorLayoutPlacementProvider : IShapePlacementProvider
 
 internal sealed class EditorLayoutPlacementInfoResolver : IPlacementInfoResolver
 {
+    /// <summary>
+    /// Placement source stamped on every shape this module places. <see cref="EditorLayoutColumnShapes"/>
+    /// uses it to recognise column groupings that come from an editor layout.
+    /// </summary>
+    public const string EditorLayoutPlacementSource = "Buzz.OrchardCore.EditorLayout";
+
     private readonly Dictionary<(string ShapeType, string Differentiator), string> _placements;
 
     public EditorLayoutPlacementInfoResolver(Dictionary<(string, string), string> placements)
@@ -195,11 +201,7 @@ internal sealed class EditorLayoutPlacementInfoResolver : IPlacementInfoResolver
         var key = (placementContext.ShapeType, placementContext.Differentiator);
         if (_placements.TryGetValue(key, out var location))
         {
-            return new PlacementInfo
-            {
-                Source = "Buzz.OrchardCore.EditorLayout",
-                Location = location,
-            };
+            return new PlacementInfo(location, source: EditorLayoutPlacementSource);
         }
 
         return null;
@@ -218,9 +220,5 @@ internal sealed class DiscoveryUnhideResolver : IPlacementInfoResolver
     private DiscoveryUnhideResolver() { }
 
     public PlacementInfo ResolvePlacement(ShapePlacementContext placementContext)
-        => new()
-        {
-            Source = "Buzz.OrchardCore.EditorLayout/Discovery",
-            Location = "Content",
-        };
+        => new("Content", source: "Buzz.OrchardCore.EditorLayout/Discovery");
 }

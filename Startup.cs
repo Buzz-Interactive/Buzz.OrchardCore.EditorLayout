@@ -11,6 +11,7 @@ using Microsoft.Extensions.Options;
 using OrchardCore.Admin;
 using OrchardCore.ContentTypes.Editors;
 using OrchardCore.Deployment;
+using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Descriptors;
 using OrchardCore.Modules;
 using OrchardCore.Mvc.Core.Utilities;
@@ -36,6 +37,8 @@ public class Startup : StartupBase
         services.AddScoped<EditorLayoutDefaultBuilder>();
         services.AddScoped<IShapePlacementProvider, EditorLayoutPlacementProvider>();
         services.AddScoped<IContentTypeDefinitionDisplayDriver, EditorLayoutContentTypeDriver>();
+        services.AddShapeTableProvider<EditorLayoutColumnShapes>();
+        services.AddShapeAttributes<EditorLayoutColumnShapes>();
 
         services.AddRecipeExecutionStep<EditorLayoutStep>();
     }

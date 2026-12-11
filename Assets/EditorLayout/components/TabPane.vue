@@ -7,16 +7,17 @@
       :animation="150"
       @end="onCardsReorder"
       @change="onCardsReorder"
+      item-key="name"
     >
-      <layout-card
-        v-for="(card, cardIdx) in tab.cards"
-        :key="card.name + cardIdx"
-        :card="card"
-        :store="store"
-        @rename="(name) => renameCard(cardIdx, name)"
-        @delete="deleteCard(cardIdx)"
-        @add-column="addCardColumn(cardIdx)"
-      />
+      <template #item="{ element: card, index: cardIdx }">
+        <layout-card
+          :card="card"
+          :store="store"
+          @rename="(name) => renameCard(cardIdx, name)"
+          @delete="deleteCard(cardIdx)"
+          @add-column="addCardColumn(cardIdx)"
+        />
+      </template>
     </draggable>
     <button type="button" class="btn btn-sm btn-primary mt-2" @click="handleAddCard">
       <i class="fa-solid fa-plus me-1"></i>Add Card
@@ -25,12 +26,12 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import draggable from 'vuedraggable';
 import { showPrompt, syncHiddenInput, distributeColumnSizes } from '../store';
 import LayoutCard from './LayoutCard.vue';
 
-export default Vue.extend({
+export default defineComponent({
   name: 'TabPane',
   components: { draggable, LayoutCard },
   props: {

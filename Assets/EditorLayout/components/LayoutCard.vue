@@ -40,11 +40,11 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import { showPrompt, showConfirm, syncHiddenInput, distributeColumnSizes } from '../store';
 import LayoutColumn from './LayoutColumn.vue';
 
-export default Vue.extend({
+export default defineComponent({
   name: 'LayoutCard',
   components: { LayoutColumn },
   props: {

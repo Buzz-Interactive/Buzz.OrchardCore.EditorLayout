@@ -1,4 +1,4 @@
-import Vue from 'vue';
+import { reactive } from 'vue';
 import type {
   EditorLayoutSettings,
   EditorLayoutItem,
@@ -92,7 +92,7 @@ export function createStore(
   antiForgeryToken: string = '',
   previewPlacementUrl: string = '',
 ): StoreState {
-  const state: StoreState = Vue.observable({
+  const state: StoreState = reactive({
     layoutData: {
       isEnabled: initialLayout.isEnabled ?? false,
       tabs: initialLayout.tabs ?? [],
@@ -381,7 +381,7 @@ function migrateLayoutData(layoutData: EditorLayoutSettings, allAvailableItems: 
     item.itemType = match.itemType;
     item.parentPartName = match.parentPartName || '';
     if (item.isHidden === undefined) {
-      Vue.set(item, 'isHidden', false);
+      item.isHidden = false;
     }
     return true;
   }

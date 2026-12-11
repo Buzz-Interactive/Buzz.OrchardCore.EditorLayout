@@ -39,16 +39,17 @@
           @start="onColumnDragStart"
           @end="onDragEnd"
           @change="onDragChange"
+          item-key="differentiator"
         >
-          <layout-item
-            v-for="(item, index) in column.items"
-            :key="item.differentiator"
-            :item="item"
-            :selected="isSelected(item.differentiator)"
-            :show-visibility-toggle="true"
-            @toggle-visibility="toggleVisibility()"
-            @click.native="onItemClick(item, index, $event)"
-          />
+          <template #item="{ element: item, index }">
+            <layout-item
+              :item="item"
+              :selected="isSelected(item.differentiator)"
+              :show-visibility-toggle="true"
+              @toggle-visibility="toggleVisibility()"
+              @click="onItemClick(item, index, $event)"
+            />
+          </template>
         </draggable>
         <div class="btn-group btn-bag-add mt-1 d-md-none">
           <button
@@ -79,13 +80,13 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import draggable from 'vuedraggable';
 import { columnSizes, syncHiddenInput, getPlacedKeys, getItemPlacement, cloneItem, removeItemFromLayout, findLayoutItem, processPendingDrop } from '../store';
 import type { AvailableLayoutItem, EditorLayoutItem } from '../types';
 import LayoutItem from './LayoutItem.vue';
 
-export default Vue.extend({
+export default defineComponent({
   name: 'LayoutColumn',
   components: { draggable, LayoutItem },
   props: {
