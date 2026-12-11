@@ -28,7 +28,7 @@ dotnet add path/to/YourSite.csproj reference path/to/Buzz.OrchardCore.EditorLayo
 ```
 
 Then enable the **Editor Layout** feature from the OrchardCore admin under
-**Configuration → Features**, or via a recipe:
+**Tools → Features**, or via a recipe:
 
 ```json
 {
@@ -39,16 +39,21 @@ Then enable the **Editor Layout** feature from the OrchardCore admin under
 }
 ```
 
+### Upgrading from 1.x
+
+Version 2.0 targets OrchardCore 3.x and .NET 10. Saved layouts carry over unchanged — no
+migration is needed. Upgrade your site to OrchardCore 3, then update the module reference.
+
 ## Usage
 
-1. Go to **Content → Content Definition → Content Types** and edit a content type.
+1. Go to **Design → Content Definition → Content Types** and edit a content type.
 2. Click the **Editor Layout** button that appears on the content type editor page.
 3. Toggle **Enable Editor Layout** on.
 4. Arrange your parts and fields:
    - **Add tabs** to create tabbed sections on the editor.
    - **Add cards** within a tab to group fields in a bordered card.
-   - **Add columns** within a tab or card to place fields side-by-side.
-   - **Drag items** from the *Available Items* sidebar into tabs, cards, or columns.
+   - **Add columns** to a card (**Actions → Add Column**) to place fields side-by-side.
+   - **Drag items** from the *Parts / Fields* sidebar into cards or columns.
    - **Reorder items** by dragging them within or between containers.
 5. Click **Save**.
 
@@ -60,7 +65,9 @@ Click **Reset to Defaults** to regenerate the layout from existing placement rul
 
 ## How it works
 
-The module stores layout configuration as `EditorLayoutSettings` on the content type definition. At runtime, an `IShapePlacementProvider` translates the layout into OrchardCore placement strings (e.g. `Parts:1#Content%Details|Col1_md-6`), which drive the tab, card, and column rendering in the admin editor.
+The module stores each content type's layout in a single `EditorLayoutDocument` in the site database. At runtime, an `IShapePlacementProvider` translates the layout into OrchardCore placement strings (e.g. `Parts:3#Main;2%Details;2|Col2_md-6;2`), which drive the tab, card, and column rendering in the admin editor.
+
+OrchardCore 3 renders every shape with a column modifier in its own column. So that several fields can stack inside one column, the module adds a `ColumnGrouping__EditorLayout` alternate that groups shapes by column name. It applies only to shapes placed by this module.
 
 See [`docs/editor-shape-discovery.md`](docs/editor-shape-discovery.md) for details on how editor shapes are discovered.
 

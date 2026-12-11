@@ -1,10 +1,10 @@
 # Editor Shape Discovery
 
-This document explains how the module enumerates the parts, fields, and sub-shapes that appear in the **Available Items** sidebar of the layout editor. The discovery step turns a content type definition into a flat list of placeable shapes, each tagged with what it is (part / field / sub-shape) and what part owns it.
+This document explains how the module enumerates the parts, fields, and sub-shapes that appear in the **Parts / Fields** sidebar of the layout editor. The discovery step turns a content type definition into a flat list of placeable shapes, each tagged with what it is (part / field / sub-shape) and what part owns it.
 
 ## Entry point
 
-`AdminController.Edit` (`Controllers/AdminController.cs:51`) calls discovery before rendering the editor:
+`AdminController.Edit` (`Controllers/AdminController.cs:53`) calls discovery before rendering the editor:
 
 ```csharp
 var availableItems = await _discoveryService.DiscoverAsync(typeDefinition);
@@ -14,7 +14,7 @@ The result is passed to the view as `Model.AvailableItems`, then serialised into
 
 ## Discovery service
 
-`Services/EditorShapeDiscoveryService.cs` — registered as a scoped service in `Startup.ConfigureServices` (`Startup.cs:35`).
+`Services/EditorShapeDiscoveryService.cs` — registered as a scoped service in `Startup.ConfigureServices` (`Startup.cs:36`).
 
 ### Flow inside `DiscoverAsync`
 
@@ -27,21 +27,21 @@ ContentManager.NewAsync(typeName)              // create an in-memory content it
 ```
 
 Code references:
-- `EditorShapeDiscoveryService.cs:36-63` — `DiscoverAsync`
+- `EditorShapeDiscoveryService.cs:36-64` — `DiscoverAsync`
 - `EditorShapeDiscoveryService.cs:66-100` — `Walk` (depth-first; traverses `Shape.Items` and any `IShape` value in `Shape.Properties`, skipping `ZoneOnDemand` placeholders)
 - `EditorShapeDiscoveryService.cs:102-147` — `TryRecord` (keeps only `*_Edit` shapes with a differentiator; drops the generic `ContentPart_Edit` wrapper)
 - `EditorShapeDiscoveryService.cs:149-210` — `Classify` (resolves each shape to a `Part`, `Field`, or `SubShape`)
 
-### Avoiding recursive placement
+### Surfacing hidden shapes
 
-`BuildEditorAsync` invokes the full display pipeline, which includes every registered `IShapePlacementProvider` — including this module's own `EditorLayoutPlacementProvider`. Without a guard the module would feed its own layout back into discovery and produce a distorted item list.
+`BuildEditorAsync` invokes the full display pipeline, which includes every registered `IShapePlacementProvider` — including this module's own `EditorLayoutPlacementProvider`. Shapes that `placement.json` (or another provider) hides with `-` are never added to the shape tree, so the walker would not find them and they could not be placed.
 
-The guard:
+The fix:
 
 1. `DiscoverAsync` sets `IEditorLayoutDiscoveryState.IsDiscovering = true` before `BuildEditorAsync`, resets it in `finally` (`EditorShapeDiscoveryService.cs:41-54`).
-2. `EditorLayoutPlacementProvider.BuildPlacementInfoResolverAsync` checks the flag first and returns `null` when it is set (`Services/EditorLayoutPlacementProvider.cs:26-29`).
+2. While the flag is set, `EditorLayoutPlacementProvider.BuildPlacementInfoResolverAsync` returns `DiscoveryUnhideResolver` instead of the saved layout (`Services/EditorLayoutPlacementProvider.cs:30-33`). It places every shape in the `Content` zone; because module providers run after the shape-table provider and the later placement wins, any upstream `-` is overridden and the shape lands in the tree. The saved layout is not applied during discovery.
 
-The state object is scoped per request (`Services/EditorLayoutDiscoveryState.cs`, registered in `Startup.cs:34`).
+The state object is scoped per request (`Services/EditorLayoutDiscoveryState.cs`, registered in `Startup.cs:35`).
 
 ## Classification rules
 
@@ -73,8 +73,8 @@ public class AvailableLayoutItem
 
 ## How discovery results are used downstream
 
-- The Vue store's `migrateLayoutData` (`Assets/EditorLayout/store.ts:335`) matches saved layout items against the discovery list by differentiator (with a display-name + item-type fallback). It overwrites the saved item's metadata with the live values and drops any item that no longer matches anything — that's the orphan prune for parts/fields removed from the type.
-- `AvailableItems.vue` (`Assets/EditorLayout/components/AvailableItems.vue:143-152`) splits the list into the **Parts** group (`Part` + `SubShape`) and the **Fields** group (`Field`) for the sidebar.
+- The Vue store's `migrateLayoutData` (`Assets/EditorLayout/store.ts:359`) matches saved layout items against the discovery list by differentiator (with a display-name + item-type fallback). It overwrites the saved item's metadata with the live values and drops any item that no longer matches anything — that's the orphan prune for parts/fields removed from the type.
+- `AvailableItems.vue` (`Assets/EditorLayout/components/AvailableItems.vue:145-154`) splits the list into the **Parts** group (`Part` + `SubShape`) and the **Fields** group (`Field`) for the sidebar.
 - `EditorLayoutDefaultBuilder` (`Services/EditorLayoutDefaultBuilder.cs`) uses the same list to seed the default layout when no settings exist.
 
 ## File map
@@ -82,9 +82,9 @@ public class AvailableLayoutItem
 | Concern | File |
 | --- | --- |
 | Discovery service | `Services/EditorShapeDiscoveryService.cs` |
-| Recursion guard interface | `Services/IEditorLayoutDiscoveryState.cs` |
-| Recursion guard implementation | `Services/EditorLayoutDiscoveryState.cs` |
-| Placement provider (reads the flag) | `Services/EditorLayoutPlacementProvider.cs` |
+| Discovery flag interface | `Services/IEditorLayoutDiscoveryState.cs` |
+| Discovery flag implementation | `Services/EditorLayoutDiscoveryState.cs` |
+| Placement provider (reads the flag; `DiscoveryUnhideResolver`) | `Services/EditorLayoutPlacementProvider.cs` |
 | Output model | `ViewModels/EditorLayoutViewModel.cs` |
 | DI registrations | `Startup.cs` |
 | Controller call site | `Controllers/AdminController.cs` |
